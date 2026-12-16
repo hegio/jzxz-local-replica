@@ -6,7 +6,7 @@
 
 ## 给 Muse 助手的入口
 
-请先读取 [`MUSE_TEMPLATES.md`](MUSE_TEMPLATES.md)。该文件列出所有可直接复用的模板、模型 ID、场景/模式/风格清单和调用约定。
+可直接复用的模板、模型 ID、场景/模式/风格清单和提示词配方位于 `templates/` 与 `app/public/scenes.json`。
 
 ## 启动
 
