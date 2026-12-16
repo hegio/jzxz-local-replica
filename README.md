@@ -1,45 +1,47 @@
-# AI 模型渲染 · 本地复刻版
+# AI 模型渲染工作台
 
-这是 `建筑学长` 网站「AI模型渲染」五步向导的本地可运行复刻版，面向本地无限次使用和模板复用。仓库只保留源码、配置模板和文档；不包含原站抓包数据、会员/配额接口、模型权重、历史生成图和大型安装包。
+一个自包含的 AI 模型渲染五步向导：选择场景 → 上传底图 → 选择类型并输入提示词 → 选择模式 → 风格/模型/尺寸/张数并渲染。
+
+仓库自带全部界面图片和示例图片，统一存放在 `app/public/assets/`。所有引用均指向本仓库自身路径，不引用外部图床或第三方站点。仓库不包含账号体系、会员校验、配额接口、模型权重或大型安装包。
 
 ## 给 Muse 助手的入口
 
 请先读取 [`MUSE_TEMPLATES.md`](MUSE_TEMPLATES.md)。该文件列出所有可直接复用的模板、模型 ID、场景/模式/风格清单和调用约定。
 
-## 本地启动
+## 启动
 
 ```powershell
-# 1. 可选：先启动你自己的 ComfyUI，并通过环境变量告诉本服务位置
-#    $env:JZXZ_COMFY_URL = 'http://127.0.0.1:8188'
-#    $env:JZXZ_COMFY_DIR = '<你的 ComfyUI 安装目录>'
+# 可选：先启动你自己的 ComfyUI，并告诉本服务位置
+#    $env:AIRENDER_COMFY_URL = 'http://127.0.0.1:8188'
+#    $env:AIRENDER_COMFY_DIR = '<ComfyUI 安装目录>'
 
-# 2. 启动复刻服务
-$env:JZXZ_LOCAL_PORT = '8766'
-python '.\local_replica\server.py'
+$env:AIRENDER_PORT = '8766'
+python '.\app\server.py'
 ```
 
-打开 `http://127.0.0.1:8766`。不启动 ComfyUI 时，内置确定性渲染器仍可工作；启动 ComfyUI 后优先走真实 AI 出图。
+打开 `http://127.0.0.1:8766`。未启动 ComfyUI 时使用内置确定性渲染器；启动 ComfyUI 后优先走真实 AI 出图。
 
-## 当前模型 lineup
+## 模型
 
-- 本地主力：`MiniMax H3 Image · 12GB稳定版`（ComfyUI GGUF Q3_K_M，6 步蒸馏，默认）
-- 本地重绘：`Qwen Image 2.1 · 真重绘`（int8 convrot，20 步，denoise 0.86）
-- 6 个 Magpie 高端提示词模型：不直接出图，先把风格/提示词改写成高质量英文建筑渲染提示词，再交给 MiniMax 重绘。
+- 出图：`MiniMax H3 Image · 12GB稳定版`（ComfyUI GGUF Q3_K_M，6 步蒸馏，默认）。
+- 重绘：`Qwen Image 2.1 · 真重绘`（int8 convrot，20 步，denoise 0.86）。
+- 6 个 Magpie 提示词模型：先把风格与描述改写成高质量英文渲染提示词，再交给 MiniMax 重绘。
 
-分辨率默认 `4MP测试`，最终出图选 `16MP最终`。MiniMax H3 Image 原生输出 16MP；测试阶段用 4MP 更快。
+分辨率默认 `4MP测试`，最终出图选 `16MP最终`。
 
 ## 目录结构
 
-- `local_replica/`：服务端、前端、验证脚本
-- `templates/`：Muse 可读取的 JSON/Markdown 模板
-- `docs/FINAL_REPORT.md`：早期完整拆解与验证报告（历史记录，当前配置以 templates 和 server.py 为准）
+- `app/`：服务端、前端、验证脚本与仓库内图片资源。
+- `templates/`：Muse 可读取的 JSON/Markdown 模板。
+- `docs/TECHNICAL_REPORT.md`：实现与验证报告。
 
 ## 环境变量
 
-- `JZXZ_LOCAL_PORT`：默认 8766
-- `JZXZ_COMFY_URL`：默认 `http://127.0.0.1:8188`
-- `JZXZ_COMFY_DIR`：ComfyUI 安装目录
-- `JZXZ_MAGPIE_URL`：默认 `http://127.0.0.1:3425/v1`
-- `JZXZ_MAGPIE_KEY`：Magpie API Key；不填则隐藏 Magpie 模型项
+- `AIRENDER_PORT`：默认 8766
+- `AIRENDER_COMFY_URL`：默认 `http://127.0.0.1:8188`
+- `AIRENDER_COMFY_DIR`：ComfyUI 安装目录
+- `AIRENDER_COMFY_CKPT`：可选 checkpoint
+- `AIRENDER_MAGPIE_URL`：默认 `http://127.0.0.1:3425/v1`
+- `AIRENDER_MAGPIE_KEY`：Magpie API Key；不填则隐藏 Magpie 模型项，不写入任何文件
 
-无次数限制通过自有后端实现，不调用原站配额、登录、支付接口。
+生成次数只由自身状态文件累计，不设上限，不校验会员。

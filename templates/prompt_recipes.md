@@ -2,7 +2,7 @@
 
 用于 Muse 助手把「场景 + 子类型 + 风格 + 模式」转换成英文建筑渲染提示词。生成时始终保留底图构图、主体轮廓和材质关系，只改光影、氛围、材质与镜头质感。
 
-每个场景的原站示例图见 `scene_examples.json`（建筑 10 组、室内 11 组、景观 4 组、规划 4 组，均为 before/after）。原配置没有为每组图单独保存提示词，使用时可把示例图作为场景风格参考，再按本文件的公式生成提示词。
+每个场景的示例图见 `scene_examples.json`（建筑 10 组、室内 11 组、景观 4 组、规划 4 组，均为 before/after）。示例配置没有为每组图单独保存提示词，使用时可把示例图作为场景风格参考，再按本文件的公式生成提示词。
 
 ## 基础公式
 
@@ -39,7 +39,7 @@ preserve original composition and geometry
 | 质感会所 | luxury clubhouse, warm materials, refined details |
 | 自定义 | 使用用户原始提示词 |
 
-完整 48 条映射见 `local_replica/server.py` 的 `STYLE_PROMPTS`。
+完整 48 条映射见 `app/server.py` 的 `STYLE_PROMPTS`。
 
 ## 模式差异
 

@@ -35,7 +35,7 @@ def post_json(path: str, payload: dict, timeout: int = 1800):
 
 
 def upload(path: Path) -> str:
-    boundary = "----jzxz" + uuid.uuid4().hex
+    boundary = "----airender" + uuid.uuid4().hex
     name = path.name
     ctype = mimetypes.guess_type(name)[0] or "image/webp"
     body = (

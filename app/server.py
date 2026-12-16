@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Local unlimited replica of 建筑学长 AI模型渲染 wizard."""
+"""Self-contained AI model rendering wizard with unlimited local generation."""
 from __future__ import annotations
 
 import base64
@@ -74,13 +74,13 @@ UI_RESOLUTIONS = ["4MP测试", "16MP最终"]
 # Optional local AI backend: start your ComfyUI and this replica will use it
 # automatically. If ComfyUI is unavailable, the built-in deterministic renderer
 # keeps the module fully functional and unlimited.
-COMFY_URL = os.environ.get("JZXZ_COMFY_URL", "http://127.0.0.1:8188")
-COMFY_DIR = Path(os.environ.get("JZXZ_COMFY_DIR", str(Path.cwd() / "ComfyUI")))
-COMFY_CKPT = os.environ.get("JZXZ_COMFY_CKPT", "IL-perfectionRealisticILXL_33.safetensors")
+COMFY_URL = os.environ.get("AIRENDER_COMFY_URL", "http://127.0.0.1:8188")
+COMFY_DIR = Path(os.environ.get("AIRENDER_COMFY_DIR", str(Path.cwd() / "ComfyUI")))
+COMFY_CKPT = os.environ.get("AIRENDER_COMFY_CKPT", "IL-perfectionRealisticILXL_33.safetensors")
 COMFY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
-MAGPIE_URL = os.environ.get("JZXZ_MAGPIE_URL", "http://127.0.0.1:3425/v1").rstrip("/")
-MAGPIE_KEY = os.environ.get("JZXZ_MAGPIE_KEY", "").strip()
+MAGPIE_URL = os.environ.get("AIRENDER_MAGPIE_URL", "http://127.0.0.1:3425/v1").rstrip("/")
+MAGPIE_KEY = os.environ.get("AIRENDER_MAGPIE_KEY", "").strip()
 MAGPIE_CACHE = {"ts": 0.0, "models": []}
 
 MODEL_PRESETS = [
@@ -416,7 +416,7 @@ def comfy_generate(src: Path, payload: dict, index: int) -> tuple[Image.Image | 
 
         input_dir = COMFY_DIR / "input"
         input_dir.mkdir(parents=True, exist_ok=True)
-        input_name = f"jzxz_{uuid.uuid4().hex[:12]}.png"
+        input_name = f"airender_{uuid.uuid4().hex[:12]}.png"
         src_img.save(input_dir / input_name)
 
         # Dedicated local queue: unload previous family so MiniMax/Qwen can coexist on 12GB.
@@ -449,7 +449,7 @@ def comfy_generate(src: Path, payload: dict, index: int) -> tuple[Image.Image | 
                 "33": {"class_type": "VAEDecodeTiled", "inputs": {
                     "samples": ["39", 0], "vae": ["3", 0], "tile_size": 768,
                     "overlap": 64, "temporal_size": 64, "temporal_overlap": 8}},
-                "9": {"class_type": "SaveImage", "inputs": {"images": ["33", 0], "filename_prefix": "JZXZ_MINIMAX_H3"}},
+                "9": {"class_type": "SaveImage", "inputs": {"images": ["33", 0], "filename_prefix": "AIRENDER_MINIMAX_H3"}},
             }
         elif engine == "qwen21":
             workflow = {
@@ -467,7 +467,7 @@ def comfy_generate(src: Path, payload: dict, index: int) -> tuple[Image.Image | 
                     "positive": ["10", 0], "negative": ["10", 1],
                     "latent_image": ["10", 2], "denoise": preset["denoise"]}},
                 "7": {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["3", 0]}},
-                "9": {"class_type": "SaveImage", "inputs": {"images": ["7", 0], "filename_prefix": "JZXZ_QWEN21"}},
+                "9": {"class_type": "SaveImage", "inputs": {"images": ["7", 0], "filename_prefix": "AIRENDER_QWEN21"}},
             }
         else:
             print("COMFY_UNKNOWN_ENGINE", engine, flush=True)
@@ -506,7 +506,7 @@ def safe_name(name: str) -> str:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "JZXZLocalReplica/1.0"
+    server_version = "AIRenderStudio/1.0"
 
     def log_message(self, fmt, *args):
         pass
@@ -686,9 +686,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    port = int(os.environ.get("JZXZ_LOCAL_PORT", "8765"))
+    port = int(os.environ.get("AIRENDER_PORT", "8765"))
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"JZXZ local AI render replica listening on http://127.0.0.1:{port}")
+    print(f"AI Render Studio listening on http://127.0.0.1:{port}")
     srv.serve_forever()
 
 

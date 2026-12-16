@@ -1,151 +1,151 @@
 {
-  "note": "原站配置中的场景示例图：每组为 before/after 底图与效果图；原配置没有为每一组单独保存提示词。",
+  "note": "场景示例图：每组为 before/after 底图与效果图；示例配置没有为每一组单独保存提示词。",
   "scenes": [
     {
       "scene_key": "architecture",
       "label": "建筑",
-      "description": "通过建筑学长 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现极速渲染。精准还原建筑模型的材质肌理，呈现设计细节，丰富环境氛围，高效满足多维度建筑模型渲染需求。不仅快速生成兼具专业精度与视觉美感的高质量建筑渲染成果，更让建筑模型可视化输出更便捷、更精准、更精美，助力建筑设计方案高效呈现与沟通。",
+      "description": "通过 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现极速渲染。精准还原建筑模型的材质肌理，呈现设计细节，丰富环境氛围，高效满足多维度建筑模型渲染需求。不仅快速生成兼具专业精度与视觉美感的高质量建筑渲染成果，更让建筑模型可视化输出更便捷、更精准、更精美，助力建筑设计方案高效呈现与沟通。",
       "source_path": "/ai/model_render/operate?scenarioKey=architecture",
       "examples": [
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765953978994_wcpk.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1765953979828_mjdr.jpg"
+          "before": "app/public/assets/examples/architecture/01-before.png",
+          "after": "app/public/assets/examples/architecture/01-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765953978981_cxpr.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765953978987_hjmd.jpg"
+          "before": "app/public/assets/examples/architecture/02-before.jpg",
+          "after": "app/public/assets/examples/architecture/02-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765953978968_mmfp.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765953978974_bxbe.jpg"
+          "before": "app/public/assets/examples/architecture/03-before.jpg",
+          "after": "app/public/assets/examples/architecture/03-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765953978955_sarx.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765953978962_wnrz.jpg"
+          "before": "app/public/assets/examples/architecture/04-before.jpg",
+          "after": "app/public/assets/examples/architecture/04-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468570912_tbni.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468570892_rnwk.jpg"
+          "before": "app/public/assets/examples/architecture/05-before.jpg",
+          "after": "app/public/assets/examples/architecture/05-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468570949_irzp.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468570933_byem.jpg"
+          "before": "app/public/assets/examples/architecture/06-before.jpg",
+          "after": "app/public/assets/examples/architecture/06-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468570986_fdnt.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468572281_kbby.jpg"
+          "before": "app/public/assets/examples/architecture/07-before.png",
+          "after": "app/public/assets/examples/architecture/07-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468571027_bmke.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468571008_xdzj.png"
+          "before": "app/public/assets/examples/architecture/08-before.png",
+          "after": "app/public/assets/examples/architecture/08-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468571661_ccei.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468572680_aijn.jpg"
+          "before": "app/public/assets/examples/architecture/09-before.jpg",
+          "after": "app/public/assets/examples/architecture/09-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765952885347_yyfs.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1765952885356_amse.png"
+          "before": "app/public/assets/examples/architecture/10-before.png",
+          "after": "app/public/assets/examples/architecture/10-after.png"
         }
       ]
     },
     {
       "scene_key": "indoor",
       "label": "室内",
-      "description": "通过建筑学长 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现室内模型极速渲染。精准还原模型的材质肌理、软装家具的细节质感，自动优化光影氛围，让设计师告别繁琐渲染流程，将更多精力聚焦创意本身。全方位快捷生成兼具专业精度与美学质感的效果图，加速设计方案的确认与落地，真正实现室内模型可视化 “快输出、少返工、高品质”，全面提升室内设计工作效率。",
+      "description": "通过 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现室内模型极速渲染。精准还原模型的材质肌理、软装家具的细节质感，自动优化光影氛围，让设计师告别繁琐渲染流程，将更多精力聚焦创意本身。全方位快捷生成兼具专业精度与美学质感的效果图，加速设计方案的确认与落地，真正实现室内模型可视化 “快输出、少返工、高品质”，全面提升室内设计工作效率。",
       "source_path": "/ai/model_render/operate?scenarioKey=indoor",
       "examples": [
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954332077_chhf.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954332090_swkt.jpg"
+          "before": "app/public/assets/examples/indoor/01-before.jpg",
+          "after": "app/public/assets/examples/indoor/01-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954332100_pmdm.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954332111_ebjs.jpg"
+          "before": "app/public/assets/examples/indoor/02-before.jpg",
+          "after": "app/public/assets/examples/indoor/02-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954332120_tbyk.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954332131_hptw.jpg"
+          "before": "app/public/assets/examples/indoor/03-before.jpg",
+          "after": "app/public/assets/examples/indoor/03-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954332143_fsef.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954332153_pjhm.jpg"
+          "before": "app/public/assets/examples/indoor/04-before.jpg",
+          "after": "app/public/assets/examples/indoor/04-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954332163_tark.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954332190_pbaw.png"
+          "before": "app/public/assets/examples/indoor/05-before.jpg",
+          "after": "app/public/assets/examples/indoor/05-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954332220_twds.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954332233_yipb.jpg"
+          "before": "app/public/assets/examples/indoor/06-before.png",
+          "after": "app/public/assets/examples/indoor/06-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468887356_pktk.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468887327_perp.png"
+          "before": "app/public/assets/examples/indoor/07-before.png",
+          "after": "app/public/assets/examples/indoor/07-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768467628800_mmya.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768467628789_bwtp.png"
+          "before": "app/public/assets/examples/indoor/08-before.png",
+          "after": "app/public/assets/examples/indoor/08-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768467912608_iyyx.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768467912596_jirt.png"
+          "before": "app/public/assets/examples/indoor/09-before.png",
+          "after": "app/public/assets/examples/indoor/09-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468778485_xhbc.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468778461_ycrw.png"
+          "before": "app/public/assets/examples/indoor/10-before.png",
+          "after": "app/public/assets/examples/indoor/10-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468778535_wssh.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468778511_ryhx.png"
+          "before": "app/public/assets/examples/indoor/11-before.png",
+          "after": "app/public/assets/examples/indoor/11-after.png"
         }
       ]
     },
     {
       "scene_key": "landscape",
       "label": "景观",
-      "description": "通过建筑学长 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现景观模型极速渲染。准确呈现景观小品设计表达，捕捉设计师对植物季节的变化，场地光影氛围的设计构想，自动优化自然元素的视觉表现，最终输出的景观渲染图既具备专业设计的精准度，又充满自然场景的真实美感，真正实现景观模型可视化 “高效出图、减少返工、精准还原” 的目标，全方位提升景观设计工作效率。",
+      "description": "通过 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现景观模型极速渲染。准确呈现景观小品设计表达，捕捉设计师对植物季节的变化，场地光影氛围的设计构想，自动优化自然元素的视觉表现，最终输出的景观渲染图既具备专业设计的精准度，又充满自然场景的真实美感，真正实现景观模型可视化 “高效出图、减少返工、精准还原” 的目标，全方位提升景观设计工作效率。",
       "source_path": "/ai/model_render/operate?scenarioKey=landscape",
       "examples": [
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765332088693_nyst.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1765332088687_zbwk.png"
+          "before": "app/public/assets/examples/landscape/01-before.png",
+          "after": "app/public/assets/examples/landscape/01-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954588073_jdst.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954588088_erad.jpg"
+          "before": "app/public/assets/examples/landscape/02-before.jpg",
+          "after": "app/public/assets/examples/landscape/02-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468216080_nicj.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468216064_nabd.png"
+          "before": "app/public/assets/examples/landscape/03-before.png",
+          "after": "app/public/assets/examples/landscape/03-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468216213_pkpw.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468216198_aadx.png"
+          "before": "app/public/assets/examples/landscape/04-before.png",
+          "after": "app/public/assets/examples/landscape/04-after.png"
         }
       ]
     },
     {
       "scene_key": "planning",
       "label": "规划",
-      "description": "通过建筑学长 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现规划模型极速渲染。无论是城市片区的整体空间结构，还是路网系统的走向衔接，或者是绿地生态廊道的布局关系都能清晰呈现，全维度规划模型渲染需求都能得到高效满足。输出的规划渲染图既具备专业设计的精准度，又展现出区域发展的宏观美感，加速设计方案的评审流程与落地进度，全方位提升规划设计工作效率。",
+      "description": "通过 AI 模型精准渲染工具，无需复杂参数设置，简单几步即可一键实现规划模型极速渲染。无论是城市片区的整体空间结构，还是路网系统的走向衔接，或者是绿地生态廊道的布局关系都能清晰呈现，全维度规划模型渲染需求都能得到高效满足。输出的规划渲染图既具备专业设计的精准度，又展现出区域发展的宏观美感，加速设计方案的评审流程与落地进度，全方位提升规划设计工作效率。",
       "source_path": "/ai/model_render/operate?scenarioKey=planning",
       "examples": [
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954758077_rytb.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468334180_zjjp.png"
+          "before": "app/public/assets/examples/planning/01-before.png",
+          "after": "app/public/assets/examples/planning/01-after.png"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765954758036_smzk.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1765954758056_btbb.jpg"
+          "before": "app/public/assets/examples/planning/02-before.jpg",
+          "after": "app/public/assets/examples/planning/02-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1765945216687_sjte.png",
-          "after": "https://web-assets.soutushenqi.com/upload/1765945217177_hnes.jpg"
+          "before": "app/public/assets/examples/planning/03-before.png",
+          "after": "app/public/assets/examples/planning/03-after.jpg"
         },
         {
-          "before": "https://web-assets.soutushenqi.com/upload/1768468383211_knxe.jpg",
-          "after": "https://web-assets.soutushenqi.com/upload/1768468383189_wzbf.jpg"
+          "before": "app/public/assets/examples/planning/04-before.jpg",
+          "after": "app/public/assets/examples/planning/04-after.jpg"
         }
       ]
     }

@@ -1,0 +1,22 @@
+[
+  {
+    "key": "architecture",
+    "homeUrl": "/assets/scenes/architecture-home.webp",
+    "professionalUrl": "/assets/scenes/architecture-professional.png"
+  },
+  {
+    "key": "indoor",
+    "homeUrl": "/assets/scenes/indoor-home.webp",
+    "professionalUrl": "/assets/scenes/indoor-professional.png"
+  },
+  {
+    "key": "landscape",
+    "homeUrl": "/assets/scenes/landscape-home.webp",
+    "professionalUrl": "/assets/scenes/landscape-professional.png"
+  },
+  {
+    "key": "planning",
+    "homeUrl": "/assets/scenes/planning-home.webp",
+    "professionalUrl": "/assets/scenes/planning-professional.png"
+  }
+]

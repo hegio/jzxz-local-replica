@@ -33,7 +33,7 @@ def req(path, method='GET', body=None, headers=None):
 
 
 def upload(path: pathlib.Path):
-    boundary = '----jzxzlocalboundary'
+    boundary = '----airenderlocalboundary'
     name = path.name
     raw = path.read_bytes()
     body = (

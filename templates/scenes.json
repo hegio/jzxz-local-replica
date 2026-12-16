@@ -1,22 +1,22 @@
 [
   {
     "key": "architecture",
-    "professionalUrl": "https://web-assets.jianzhuxuezhang.com/upload/1795077269186_ymzj.png",
-    "homeUrl": "https://web-assets.jianzhuxuezhang.com/upload/1766048437106_acki.webp"
+    "homeUrl": "app/public/assets/scenes/architecture-home.webp",
+    "professionalUrl": "app/public/assets/scenes/architecture-professional.png"
   },
   {
     "key": "indoor",
-    "professionalUrl": "https://web-assets.jianzhuxuezhang.com/upload/1795077269168_ycij.png",
-    "homeUrl": "https://web-assets.jianzhuxuezhang.com/upload/1766048532090_kdps.webp"
+    "homeUrl": "app/public/assets/scenes/indoor-home.webp",
+    "professionalUrl": "app/public/assets/scenes/indoor-professional.png"
   },
   {
     "key": "landscape",
-    "professionalUrl": "https://web-assets.jianzhuxuezhang.com/upload/1795077269178_szzb.png",
-    "homeUrl": "https://web-assets.jianzhuxuezhang.com/upload/1766048681788_xftx.webp"
+    "homeUrl": "app/public/assets/scenes/landscape-home.webp",
+    "professionalUrl": "app/public/assets/scenes/landscape-professional.png"
   },
   {
     "key": "planning",
-    "professionalUrl": "https://web-assets.jianzhuxuezhang.com/upload/1795077269193_axsm.png",
-    "homeUrl": "https://web-assets.jianzhuxuezhang.com/upload/1766048809997_twhz.webp"
+    "homeUrl": "app/public/assets/scenes/planning-home.webp",
+    "professionalUrl": "app/public/assets/scenes/planning-professional.png"
   }
 ]
