@@ -7,6 +7,7 @@ Muse 助手请优先读取本文件，再按任务选择下面模板。所有模
 | 文件 | 用途 | 读取时机 |
 |---|---|---|
 | `templates/scenes.json` | 4 个场景 key、首页/专业预览图 URL | 需要还原第一步场景卡片时 |
+| `templates/scene_examples.json` | 4 个场景的 before/after 示例图（共 29 组） | 需要给场景提示词配示意图或前后对比时 |
 | `templates/modes.json` | 5 种渲染模式及说明 | 需要还原模式选择时 |
 | `templates/styles.json` | 48 个风格名 | 需要还原风格下拉时 |
 | `templates/models.json` | 2 个本地出图模型 + 6 个 Magpie 提示词模型，含精确 API ID | 需要还原模型选择或构造生成请求时 |
