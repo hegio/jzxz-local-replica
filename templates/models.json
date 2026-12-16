@@ -1,0 +1,88 @@
+{
+  "default": "comfy:MiniMax-H3-Image-Pruned-Q3_K_M.gguf",
+  "resolution_options": ["4MP测试", "16MP最终"],
+  "models": [
+    {
+      "key": "comfy:MiniMax-H3-Image-Pruned-Q3_K_M.gguf",
+      "name": "MiniMax H3 Image · 12GB稳定版",
+      "group": "本地 ComfyUI",
+      "kind": "comfy",
+      "engine": "minimax_h3",
+      "ckpt": "MiniMax-H3-Image-Pruned-Q3_K_M.gguf",
+      "unet": "MiniMax-H3-Image-Pruned-Q3_K_M.gguf",
+      "clip": "qwen3vl-32B-MiniMax-H3-Q2_K.gguf",
+      "vae": "minimax_h3_image_vae_fp16.safetensors",
+      "steps": 6,
+      "cfg": 1.0,
+      "denoise": 1.0,
+      "scheduler": "simple",
+      "s_noise": 1.1,
+      "s_noise_end": 0.9,
+      "noise_clip_std": 0.0,
+      "desc": "本地主力：6 步蒸馏出图，默认推荐。原生 16MP，测试可选 4MP。"
+    },
+    {
+      "key": "comfy:qwen_image_2.1_int8_convrot.safetensors",
+      "name": "Qwen Image 2.1 · 真重绘",
+      "group": "本地 ComfyUI",
+      "kind": "comfy",
+      "engine": "qwen21",
+      "ckpt": "qwen_image_2.1_int8_convrot.safetensors",
+      "unet": "qwen_image_2.1_int8_convrot.safetensors",
+      "clip": "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+      "vae": "qwen_image_2.1_vae_bf16.safetensors",
+      "steps": 20,
+      "cfg": 1.0,
+      "denoise": 0.86,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "desc": "Qwen Image 2.1 i2i，参考图重绘，材质与光影更强。"
+    },
+    {
+      "key": "magpie:workbuddy/deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash · 提示词增强",
+      "group": "Magpie 高端在线模型",
+      "kind": "magpie",
+      "desc": "文本/VL 模型：先把风格与提示词改写成英文建筑渲染提示词，再由 MiniMax H3 Image 重绘。"
+    },
+    {
+      "key": "magpie:agentrouter/gpt-6.1-sol",
+      "name": "GPT-6.1 Sol · 提示词增强",
+      "group": "Magpie 高端在线模型",
+      "kind": "magpie",
+      "desc": "文本/VL 模型：提示词增强，不直接出图。"
+    },
+    {
+      "key": "magpie:discovery-api-intern-ai-org/deepseek-v4.1-flash-1017",
+      "name": "书生科研 DeepSeek V4.1 Flash · 提示词增强",
+      "group": "Magpie 高端在线模型",
+      "kind": "magpie",
+      "display_name": "书生科研/deepseek-v4.1-flash",
+      "desc": "文本/VL 模型：提示词增强，不直接出图。"
+    },
+    {
+      "key": "magpie:custom/sn-qwen4-max",
+      "name": "商汤小浣熊 Qwen4 Max · 提示词增强",
+      "group": "Magpie 高端在线模型",
+      "kind": "magpie",
+      "display_name": "商汤小浣熊/sn-qwen4-max",
+      "desc": "文本/VL 模型：提示词增强，不直接出图。"
+    },
+    {
+      "key": "magpie:custom/sn-kimi-k3-1-pro",
+      "name": "商汤小浣熊 Kimi K3.1 Pro · 提示词增强",
+      "group": "Magpie 高端在线模型",
+      "kind": "magpie",
+      "display_name": "商汤小浣熊/sn-kimi-k3-1-pro",
+      "desc": "文本/VL 模型：提示词增强，不直接出图。"
+    },
+    {
+      "key": "magpie:agentrouter/gpt-6-astra",
+      "name": "GPT-6 Astra · 提示词增强",
+      "group": "Magpie 高端在线模型",
+      "kind": "magpie",
+      "display_name": "agentrouter/GPT-6 Astra",
+      "desc": "文本/VL 模型：提示词增强，不直接出图。"
+    }
+  ]
+}

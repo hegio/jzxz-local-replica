@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+local_replica/data/
+local_replica/verification/
+local_replica/comfy_*.log
+recon/
+*.exe
+.env
+*.key
+*.pem
+.DS_Store

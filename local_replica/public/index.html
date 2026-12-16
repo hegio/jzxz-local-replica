@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI模型渲染 · 本地复刻版</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">建</span><div><b>建筑学长</b><small>LOCAL REPLICA</small></div></div>
+    <nav class="breadcrumb"><a>首页</a><span>/</span><a>AI工具</a><span>/</span><b>AI模型渲染</b></nav>
+    <div class="top-actions">
+      <button class="ghost">电脑版下载</button><button class="ghost">中文</button>
+      <button class="primary">开通会员</button><button class="ghost">登录 / 注册</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="search">🔍 搜索AI工具</div>
+      <div class="side-group">创作记录</div>
+      <div class="side-group">AI画布Agent</div>
+      <div class="side-group">AI智能体</div>
+      <div class="side-group open">AI绘图 <span>⌃</span></div>
+      <div class="sub active">AI模型渲染</div>
+      <div class="sub">AI绘图创作</div><div class="sub">AI全景图创作</div><div class="sub">AI手绘创作</div>
+      <div class="sub">AI风格迁移</div><div class="sub">AI彩平生成</div><div class="sub">AI户型上色</div>
+      <div class="sub">AI旧房改造</div><div class="sub">AI分析图生成</div><div class="sub">AI室内装修</div>
+      <div class="sub">AI体块创作</div><div class="sub">AI软装设计</div><div class="sub">AI规划总图</div>
+      <div class="sub">AI立面迁移</div><div class="sub">AI场地建筑融合</div><div class="sub">AI多角度创作</div>
+      <div class="sub">AI场景节点</div><div class="sub">AI花境设计</div><div class="sub">AI室内平面</div>
+      <div class="sub">AI市政绿化</div><div class="sub">AI市政道路桥梁</div><div class="sub">CAD家具渲染</div>
+      <div class="sub">AI景观改造</div><div class="sub">AI商业门头改造</div><div class="sub">AI舞美设计</div>
+      <div class="side-group">AI灵感</div><div class="side-group">AI改图</div><div class="side-group">AI视频</div>
+      <div class="side-group">素材库</div><div class="side-group">创作社区</div>
+    </aside>
+
+    <main class="main">
+      <div class="steps" id="steps">
+        <div class="step" data-step="1"><i>1</i></div><span></span>
+        <div class="step" data-step="2"><i>2</i></div><span></span>
+        <div class="step" data-step="3"><i>3</i></div><span></span>
+        <div class="step" data-step="4"><i>4</i></div><span></span>
+        <div class="step" data-step="5"><i>5</i></div>
+      </div>
+
+      <section class="panel" id="step1">
+        <h1>选择模型场景</h1><p class="subtitle">请根据实际情况选择合适的渲染场景</p>
+        <button class="tutorial">▶ 视频教程</button>
+        <div class="scene-grid" id="sceneGrid"></div>
+        <div class="footer-actions"><button class="next" data-next>下一步</button></div>
+        <p class="quota">本地复刻版 · 无次数限制 · 已生成 <b id="genCountTop">0</b> 张</p>
+      </section>
+
+      <section class="panel hidden" id="step2">
+        <h1>上传模型底图</h1><p class="subtitle">大师级渲染，从上传底图开始！</p>
+        <div class="upload-box" id="dropZone">
+          <div class="upload-actions">
+            <label class="upload-btn">上传图片<input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.webp" hidden></label>
+            <label class="upload-btn light">屏幕截图<input id="pasteInput" type="file" accept="image/*" hidden></label>
+          </div>
+          <p>支持 JPG / PNG / WEBP，可拖拽文件，也可直接 Ctrl+V 粘贴截图</p>
+          <img id="preview" class="preview hidden" alt="底图预览">
+        </div>
+        <div class="footer-actions"><button class="prev" data-prev>上一步</button><button class="next" data-next>下一步</button></div>
+        <div class="toast" id="toast2"></div>
+      </section>
+
+      <section class="panel hidden" id="step3">
+        <h1>选择建筑类型</h1><p class="subtitle">选择合适的类型，可以进一步确保渲染结果准确性</p>
+        <div class="chips" id="typeChips"></div>
+        <label class="field">描述词<textarea id="prompt" placeholder="例如：现代住宅，玻璃幕墙，暖色灯光，清晨薄雾，真实摄影质感"></textarea></label>
+        <div class="footer-actions"><button class="prev" data-prev>上一步</button><button class="next" data-next>下一步</button></div>
+      </section>
+
+      <section class="panel hidden" id="step4">
+        <h1>选择渲染模式</h1><p class="subtitle">不同的渲染模式，画面表现力和准确度不同</p>
+        <div class="mode-list" id="modeList"></div>
+        <div class="footer-actions"><button class="prev" data-prev>上一步</button><button class="next" data-next>下一步</button></div>
+      </section>
+
+      <section class="panel hidden" id="step5">
+        <h1>设计风格</h1><p class="subtitle">请选择想要生成的设计风格进行渲染</p>
+        <div class="config-row">
+          <label>模型选择：<select id="modelSelect"><option>加载中…</option></select></label>
+          <label>生成尺寸：<select id="resolution"></select></label>
+          <label>生成张数：<select id="count"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label>
+        </div>
+        <div class="model-hint" id="modelHint"></div>
+        <div class="model-hint">MiniMax H3 Image 原生 16MP；测试建议选 4MP测试（更快），最终出图选 16MP最终。</div>
+        <div class="style-grid" id="styleGrid"></div>
+        <label class="field">自定义风格描述词<textarea id="customStyle" placeholder="可覆盖上方风格，输入自己的风格描述"></textarea></label>
+        <div class="footer-actions"><button class="prev" data-prev>上一步</button><button class="generate" id="generateBtn">开始渲染</button></div>
+        <div id="resultArea" class="result-area hidden">
+          <h2>渲染完成 <small id="resultMeta"></small></h2>
+          <div class="result-grid" id="resultGrid"></div>
+        </div>
+        <div id="historyArea" class="history"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

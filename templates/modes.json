@@ -1,0 +1,32 @@
+[
+  {
+    "key": "universal",
+    "name": "全能模式",
+    "badge": "推荐",
+    "desc": "最快渲染速度，超高精准还原，极致细节表达，丰富光影层次。"
+  },
+  {
+    "key": "professional",
+    "name": "专业效果图模式",
+    "badge": "NEW",
+    "desc": "多轮AI算法叠加处理，最高8K，精准还原底图轮廓及材质。"
+  },
+  {
+    "key": "realistic",
+    "name": "写实模式",
+    "badge": "",
+    "desc": "支持 Banana、GPT-Image 和 Seedream 等大模型，画面写实细腻。"
+  },
+  {
+    "key": "renderer",
+    "name": "渲染器模式",
+    "badge": "",
+    "desc": "结构化参数控制环境、光影、材质、镜头等细节。"
+  },
+  {
+    "key": "accurate",
+    "name": "准确模式",
+    "badge": "",
+    "desc": "最大限度确保准确性的精准渲染。"
+  }
+]
