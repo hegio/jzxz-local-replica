@@ -1,0 +1,53 @@
+{
+  "total": 1376,
+  "unique_ids": 1376,
+  "categories": {
+    "分析图": 254,
+    "效果渲染": 247,
+    "创意渲染": 195,
+    "画风转换": 113,
+    "方案设计": 97,
+    "展板生成": 72,
+    "室内装修": 53,
+    "氛围转换": 48,
+    "总平填色": 47,
+    "剖立面": 46,
+    "风格迁移": 45,
+    "照片改造": 35,
+    "视角转换": 31,
+    "灵感方案": 27,
+    "户型填色 ": 23,
+    "分镜图": 22,
+    "局部修改": 21,
+    "软装设计": 21,
+    "全屋定制": 10,
+    "家居产品": 1,
+    "照明设计": 1
+  },
+  "indoor": {
+    "category_exact_室内装修": 53,
+    "title": 252,
+    "catalog": 466,
+    "title_or_catalog": 491,
+    "prompt": 521,
+    "title_catalog_or_prompt": 625
+  },
+  "images": {
+    "unique": 2099,
+    "optimized_webp": 2099,
+    "max_edge": 1280,
+    "quality": 78
+  },
+  "source_verification": {
+    "source_entries": 1376,
+    "source_pages": 1376,
+    "unique_ids": 1376,
+    "missing_page_dirs": [],
+    "extra_page_dirs": [],
+    "missing_index_html": [],
+    "title_mismatches": [],
+    "prompt_mismatches": [],
+    "image_mismatches": [],
+    "all_one_to_one": true
+  }
+}

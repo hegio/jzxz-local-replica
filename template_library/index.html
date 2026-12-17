@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模板库</title>
+<style>
+:root{--bg:#faf7f1;--card:#fff;--ink:#26221d;--muted:#8a8175;--line:#ece6dc;--accent:#c2694a;--radius:12px;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;line-height:1.5}.wrap{max-width:1440px;margin:auto;padding:24px}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}h1{font-size:24px;margin:0}.muted{color:var(--muted)}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee;display:block}.card .meta{padding:12px}.card h3{font-size:14px;margin:0 0 6px}.tags{font-size:11px;color:var(--muted)}
+.dialog{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}.dialog.open{display:flex}.sheet{background:#fff;border-radius:14px;max-width:1000px;width:100%;max-height:90vh;overflow:auto;padding:24px}.sheet img{max-width:100%;border-radius:8px;margin:8px 0}.sheet pre{white-space:pre-wrap;word-break:break-word;background:#f6f2eb;padding:14px;border-radius:8px}.close{float:right;border:0;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>AI 模板库</h1><span class="muted" id="stats">加载中…</span></header>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+<input id="q" placeholder="搜索标题、提示词、分类" style="min-width:320px">
+<select id="cat"><option value="">全部分类</option></select>
+<select id="indoor"><option value="">全部</option><option value="yes">仅含“室内”</option></select>
+</div>
+<div class="grid" id="grid"></div>
+</div>
+<div class="dialog" id="dlg"><div class="sheet"><button class="close" onclick="closeDlg()">关闭</button><h2 id="dTitle"></h2><p class="muted" id="dMeta"></p><div id="dImgs"></div><h3>提示词</h3><pre id="dPrompt"></pre></div></div>
+<script>
+let items=[];
+const img=p=>p&&p.startsWith('template_library/')?p.slice('template_library/'.length):p;
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function applyParams(){
+ const params=new URLSearchParams(location.search);
+ if(params.has('q'))document.getElementById('q').value=params.get('q')||'';
+ if(params.has('cat'))document.getElementById('cat').value=params.get('cat')||'';
+ if(params.has('indoor'))document.getElementById('indoor').value=params.get('indoor')||'';
+}
+function render(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const cat=document.getElementById('cat').value;
+ const indoor=document.getElementById('indoor').value;
+ const list=items.filter(x=>{
+  const hay=(x.title+' '+x.prompt+' '+JSON.stringify(x.catalogs||[])).toLowerCase();
+  if(q&&!hay.includes(q))return false;
+  if(cat&&!(x.catalogs||[]).some(p=>p&&p[0]===cat))return false;
+  if(indoor==='yes'&&!(x.title+' '+JSON.stringify(x.catalogs||[])).includes('室内'))return false;
+  return true;
+ });
+ document.getElementById('grid').innerHTML=list.map((x,i)=>`<div class="card" onclick="openDlg(${items.indexOf(x)})"><img loading="lazy" src="${esc(img(x.images.cover||x.images.generate||x.images.base[0]))}" alt="${esc(x.title)}"><div class="meta"><h3>${esc(x.title)}</h3><div class="tags">${esc(x.model)} · ${esc((x.catalogs||[]).map(p=>p.join(' / ')).join('；'))}</div></div></div>`).join('');
+}
+function openDlg(i){const x=items[i];document.getElementById('dTitle').textContent=x.title;document.getElementById('dMeta').textContent=`ID ${x.id} · ${x.model} · ${x.width}×${x.height}`;document.getElementById('dPrompt').textContent=x.prompt||'';const urls=[x.images.cover,x.images.generate,...(x.images.base||[])].filter(Boolean);document.getElementById('dImgs').innerHTML=[...new Set(urls)].map(u=>`<img src="${esc(img(u))}" alt="">`).join('');document.getElementById('dlg').classList.add('open')}
+function closeDlg(){document.getElementById('dlg').classList.remove('open')}
+Promise.all([fetch('../templates/template_library.json').then(r=>r.json()),fetch('../templates/template_library_summary.json').then(r=>r.json())]).then(([d,s])=>{
+ items=d.items;document.getElementById('stats').textContent=`共 ${d.items.length} 条 · 室内相关 ${s.indoor.title_or_catalog} 条`;
+ const cats=[...new Set(items.flatMap(x=>(x.catalogs||[]).map(p=>p[0])))].sort();
+ document.getElementById('cat').innerHTML+=cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');applyParams();render();
+});
+document.getElementById('q').oninput=render;document.getElementById('cat').onchange=render;document.getElementById('indoor').onchange=render;
+</script>
+</body></html>

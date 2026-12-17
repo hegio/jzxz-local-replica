@@ -8,6 +8,16 @@
 
 可直接复用的模板、模型 ID、场景/模式/风格清单和提示词配方位于 `templates/` 与 `app/public/scenes.json`。
 
+## 模板库
+
+- `templates/template_library.json`：1376 条完整 template 数据，每条含 `id`、`title`、`catalogs`、`prompt`、分辨率/比例、宽高、浏览量、更新时间与仓库内图片路径。
+- `templates/template_library_summary.json`：条目数、分类统计、室内相关统计、图片数量与逐条核对结果。
+- `templates/template_library_audit.json`：源页面与导出数据的一一对应审计结果（题目、提示词、图片均 0 差异）。
+- `template_library/index.html`：自带搜索和分类筛选的模板查看器；直接打开即可，图片与 JSON 均来自本仓库。
+- `template_library/images/`：2099 张优化后的 WebP 图片，最大边 1280px，质量 78。
+
+分类中的 `室内装修` 为 53 条；标题或分类含 `室内` 为 491 条；标题、分类或提示词任一含 `室内` 为 625 条。
+
 ## 启动
 
 ```powershell
@@ -32,7 +42,8 @@ python '.\app\server.py'
 ## 目录结构
 
 - `app/`：服务端、前端、验证脚本与仓库内图片资源。
-- `templates/`：Muse 可读取的 JSON/Markdown 模板。
+- `templates/`：Muse 可读取的 JSON/Markdown 模板与 1376 条模板库数据。
+- `template_library/`：模板查看器与仓库内图片资源。
 - `docs/TECHNICAL_REPORT.md`：实现与验证报告。
 
 ## 环境变量
